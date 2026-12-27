@@ -28,8 +28,21 @@ main p a, main li a { text-decoration: underline; text-underline-offset: 0.2em; 
 .sidebar nav[role="doc-toc"] ul > li > a { border-left-color: $border-color; }
 .sidebar nav[role="doc-toc"] ul > li > a.active { border-left-color: $primary; }
 
-// Home page introduction
-.lede { margin-bottom: 3.5rem; }
+// Home page introduction: text on the left, portrait on the right
+.intro { margin-bottom: 3.5rem; }
+.intro .lede p:last-child { margin-bottom: 0; }
+.portrait p { margin: 0; }
+.portrait img { display: block; width: 100%; border-radius: 6px; }
+
+@media (min-width: 768px) {
+  .intro { display: grid; grid-template-columns: 1fr 14rem; gap: 3rem; }
+  // Lift the portrait level with the page title (title height + its bottom margin)
+  .portrait { margin-top: -5.25rem; }
+}
+@media (max-width: 767.98px) {
+  .portrait { width: 10rem; margin-top: 1.75rem; }
+}
+
 .lede p { max-width: 34em; font-size: 1.3rem; line-height: 1.5; }
 
 // Rows written as Markdown definition lists: name on the left, details on the right

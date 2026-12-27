@@ -3,11 +3,17 @@ title: "Nigel Randsley"
 toc: false
 ---
 
+:::: {.intro}
 ::: {.lede}
 I am an independent researcher. I write open-source software in Julia, Python and R
 for numerical computing, spatial and economic analysis, and European and Portuguese
 open data.
 :::
+
+::: {.portrait}
+![](images/nigel-randsley.jpg){fig-alt="Black-and-white portrait of Nigel Randsley"}
+:::
+::::
 
 ## Selected projects
 
