@@ -1,22 +1,29 @@
 ---
 title: "Nigel Randsley"
-subtitle: "Open-source scientific software in Julia, Python and R"
 toc: false
 ---
 
-I am an independent researcher. I write open-source software for numerical
-computing, spatial and economic analysis, and European and Portuguese open data.
+::: {.lede}
+I am an independent researcher. I write open-source software in Julia, Python and R
+for numerical computing, spatial and economic analysis, and European and Portuguese
+open data.
+:::
 
 ## Selected projects
 
-- [**MatrixPermanents.jl**](https://randsley.github.io/MatrixPermanents.jl/stable/):
-  fast exact and floating-point matrix permanents in Julia.
-- [**SpatialEconometrics.jl**](https://randsley.github.io/SpatialEconometrics.jl/dev/):
-  spatial econometrics in Julia, from SAR models to spatial panels and gravity.
-- [**dataeuropa**](https://randsley.github.io/dataeuropa/):
-  Python, Julia and R clients for the data.europa.eu open data portal.
-- [**Coastal flood modelling**](https://randsley.github.io/coastal-flood-modeling/):
-  high-resolution flood simulation for the Portuguese coast.
+::: {.rows}
+[MatrixPermanents.jl](https://randsley.github.io/MatrixPermanents.jl/stable/)
+:   Fast exact and floating-point matrix permanents in Julia.
+
+[SpatialEconometrics.jl](https://randsley.github.io/SpatialEconometrics.jl/dev/)
+:   Spatial econometrics in Julia, from SAR models to spatial panels and gravity.
+
+[dataeuropa](https://randsley.github.io/dataeuropa/)
+:   Python, Julia and R clients for the data.europa.eu open data portal.
+
+[Coastal flood modelling](https://randsley.github.io/coastal-flood-modeling/)
+:   High-resolution flood simulation for the Portuguese coast.
+:::
 
 See [all software](software.qmd), [publications](publications.qmd) or
 [more about me](about.qmd).

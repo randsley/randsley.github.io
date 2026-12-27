@@ -1,0 +1,50 @@
+/*-- scss:defaults --*/
+// System fonts: nothing is loaded from a third party.
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-size-root: 17px;
+$line-height-base: 1.6;
+$headings-font-weight: 650;
+$link-decoration: none;
+$link-hover-decoration: underline;
+
+/*-- scss:rules --*/
+.navbar { border-bottom: 1px solid $border-color; }
+.navbar-title { font-weight: 650; }
+.nav-footer { border-top: 1px solid $border-color; }
+
+#title-block-header { margin-block: 2rem 2.5rem; }
+#title-block-header h1.title { font-size: 2.4rem; letter-spacing: -0.025em; line-height: 1.15; }
+
+main section.level2 > h2:first-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+}
+
+main p a, main li a { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+
+.sidebar nav[role="doc-toc"] > ul { border-left-color: $border-color; }
+.sidebar nav[role="doc-toc"] ul > li > a { border-left-color: $border-color; }
+.sidebar nav[role="doc-toc"] ul > li > a.active { border-left-color: $primary; }
+
+// Home page introduction
+.lede { margin-bottom: 3.5rem; }
+.lede p { max-width: 34em; font-size: 1.3rem; line-height: 1.5; }
+
+// Rows written as Markdown definition lists: name on the left, details on the right
+.rows dl { margin: 1rem 0 2rem; border-bottom: 1px solid $border-color; }
+.rows dt { padding-top: 0.9rem; border-top: 1px solid $border-color; font-weight: 600; overflow-wrap: anywhere; }
+.rows dt a { font-weight: 600; }
+.rows dd { margin: 0; padding-bottom: 0.9rem; }
+.rows dd p { margin: 0; }
+
+@media (min-width: 768px) {
+  .rows:not(.stacked) dl { display: grid; grid-template-columns: 15rem 1fr; }
+  .rows:not(.stacked) dt { padding-right: 1.5rem; padding-bottom: 0.9rem; }
+  .rows:not(.stacked) dd { padding-top: 0.9rem; border-top: 1px solid $border-color; }
+}
+
+// Papers: title above, details below
+.stacked dt { line-height: 1.4; }
+.stacked dd { margin-top: 0.25rem; color: $text-muted; }
