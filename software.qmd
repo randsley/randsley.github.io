@@ -19,6 +19,7 @@ The source code is on [GitHub](https://github.com/randsley).
   [Docs](https://randsley.github.io/SketchingOperators.jl/stable/)
 - [**SketchedFactorizations.jl**](https://github.com/randsley/SketchedFactorizations.jl):
   sketch-based randomised matrix factorisations.
+  [Docs](https://randsley.github.io/SketchedFactorizations.jl/dev/)
 - [**PartitionPrimes**](https://github.com/randsley/PartitionPrimes):
   partition-theoretic prime detection in Julia.
   [DOI](https://doi.org/10.5281/zenodo.19118619)
