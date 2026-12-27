@@ -1,0 +1,35 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Nigel Randsley"
+  description: "Open-source scientific software in Julia, Python and R."
+  site-url: https://randsley.github.io
+  repo-url: https://github.com/randsley/randsley.github.io
+  search: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - software.qmd
+      - publications.qmd
+      - about.qmd
+    right:
+      - icon: github
+        href: https://github.com/randsley
+        aria-label: GitHub
+  page-footer:
+    left: "Nigel Randsley, Independent Researcher"
+    right: "Built with [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    toc: true
+
+# Code results are stored in _freeze/ (commit it), so CI does not re-run them.
+execute:
+  freeze: auto

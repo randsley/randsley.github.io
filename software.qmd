@@ -1,0 +1,76 @@
+---
+title: "Software"
+---
+
+The source code is on [GitHub](https://github.com/randsley).
+
+## Matrices and numerical computing
+
+- [**MatrixPermanents.jl**](https://github.com/randsley/MatrixPermanents.jl):
+  fast exact and floating-point matrix permanents.
+  [Docs](https://randsley.github.io/MatrixPermanents.jl/stable/) ·
+  [DOI](https://doi.org/10.5281/zenodo.24972524)
+- [**BilinearSchemes.jl**](https://github.com/randsley/BilinearSchemes.jl):
+  verified recursive fast matrix multiplication (Strassen, ⟨4,4,4⟩:48 and more).
+  [Docs](https://randsley.github.io/BilinearSchemes.jl/stable/) ·
+  [DOI](https://doi.org/10.5281/zenodo.25576670)
+- [**SketchingOperators.jl**](https://github.com/randsley/SketchingOperators.jl):
+  random sketching operators for randomised numerical linear algebra.
+  [Docs](https://randsley.github.io/SketchingOperators.jl/stable/)
+- [**SketchedFactorizations.jl**](https://github.com/randsley/SketchedFactorizations.jl):
+  sketch-based randomised matrix factorisations.
+- [**PartitionPrimes**](https://github.com/randsley/PartitionPrimes):
+  partition-theoretic prime detection in Julia.
+  [DOI](https://doi.org/10.5281/zenodo.19118619)
+
+## Networks
+
+- [**PermanentalNetworks.jl**](https://github.com/randsley/PermanentalNetworks.jl):
+  cycle-cover partition functions of weighted directed networks.
+  [Docs](https://randsley.github.io/PermanentalNetworks.jl/dev/)
+- [**ExchangeClearing.jl**](https://github.com/randsley/ExchangeClearing.jl):
+  optimal clearing of exchange pools, such as kidney exchange and barter, under a cycle cap.
+  [Docs](https://randsley.github.io/ExchangeClearing.jl/dev/)
+- [**QualitativeLoopAnalysis.jl**](https://github.com/randsley/QualitativeLoopAnalysis.jl):
+  Levins' loop analysis of signed interaction networks, in exact arithmetic.
+  [Docs](https://randsley.github.io/QualitativeLoopAnalysis.jl/dev/)
+
+## Economics and spatial analysis
+
+- [**SpatialEconometrics.jl**](https://github.com/randsley/SpatialEconometrics.jl):
+  spatial regression, panels, GWR/MGWR, causal inference, networks and gravity.
+  [Docs](https://randsley.github.io/SpatialEconometrics.jl/dev/)
+- [**SpatialAtlas.jl**](https://github.com/randsley/SpatialAtlas.jl):
+  interactive web maps of Portuguese and European regional data.
+  [Site](https://randsley.github.io/SpatialAtlas.jl/)
+- [**MarxKapital**](https://github.com/randsley/MarxKapital):
+  a computational framework for Marxian value theory, calibrated from Eurostat and AMECO.
+  [Site](https://randsley.github.io/MarxKapital/) ·
+  [DOI](https://doi.org/10.5281/zenodo.21705369)
+- [**Coastal flood modelling**](https://github.com/randsley/coastal-flood-modeling):
+  high-resolution coastal flood simulation for Portugal, in Python and Julia.
+  [Site](https://randsley.github.io/coastal-flood-modeling/) ·
+  [DOI](https://doi.org/10.5281/zenodo.18186744)
+
+## Open data
+
+- [**dataeuropa**](https://github.com/randsley/dataeuropa):
+  Python, Julia and R clients for the data.europa.eu open data portal.
+  [Docs](https://randsley.github.io/dataeuropa/) ·
+  [DOI](https://doi.org/10.5281/zenodo.24611428)
+- [**PortugalINE.jl**](https://github.com/randsley/PortugalINE.jl):
+  Julia client for Statistics Portugal (INE).
+  [Docs](https://randsley.github.io/PortugalINE.jl/dev/)
+- [**pyptine**](https://github.com/randsley/pyptine):
+  Python client for the Statistics Portugal (INE) API.
+  [DOI](https://doi.org/10.5281/zenodo.19118875)
+- [**contratos-espinho**](https://github.com/randsley/contratos-espinho):
+  unofficial dashboard of public contracts of the Municipality of Espinho (in Portuguese).
+  [Site](https://randsley.github.io/contratos-espinho/)
+
+## Other
+
+- [**LibOQS.jl**](https://github.com/randsley/LibOQS.jl):
+  Julia bindings to liboqs for post-quantum cryptography. Pre-release.
+- [**Velloris**](https://github.com/randsley/Velloris):
+  a local-first, full-duplex voice agent framework.

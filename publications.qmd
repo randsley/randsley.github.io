@@ -1,0 +1,24 @@
+---
+title: "Publications"
+---
+
+## Preprints and papers
+
+- **MarxKapital: A Computational Framework for Marxian Value Theory with Real
+  Empirical Calibration.** 2026.
+  [doi:10.5281/zenodo.21705608](https://doi.org/10.5281/zenodo.21705608)
+- **MatrixPermanents.jl: fast, exact and structure-aware matrix permanents in Julia.**
+  Preprint, 2026.
+  [PDF](https://github.com/randsley/MatrixPermanents.jl/blob/HEAD/paper/zenodo/preprint.pdf)
+
+## Companion papers to PartitionPrimes
+
+- **Extending Partition-Theoretic Prime Detection: A Computational Study of the
+  Weight-12 Barrier, the Expression E5, and a Basis-Dependent Recovery of E6.**
+  [PDF](https://github.com/randsley/PartitionPrimes/blob/HEAD/Paper/paper1-computational.pdf)
+- **The Weight-12 Cusp Obstruction in Partition-Theoretic Prime Detection.**
+  [PDF](https://github.com/randsley/PartitionPrimes/blob/HEAD/Paper/paper2-obstruction.pdf)
+- **Cusp Cancellation and the First Recovery of Prime-Vanishing Relations Beyond Weight 12.**
+  [PDF](https://github.com/randsley/PartitionPrimes/blob/HEAD/Paper/paper3-recovery.pdf)
+
+DOIs for citing the software itself are on the [software page](software.qmd).

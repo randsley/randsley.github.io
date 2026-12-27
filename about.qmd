@@ -1,0 +1,15 @@
+---
+title: "About"
+toc: false
+---
+
+I am an independent researcher working on open-source scientific software in
+Julia, Python and R.
+
+I am also a professor of bioinformatics. The software and papers on this site are
+my independent work, not done under my university position.
+
+- **Affiliation:** Independent Researcher
+- **ORCID:** [0000-0001-5291-8938](https://orcid.org/0000-0001-5291-8938)
+- **GitHub:** [randsley](https://github.com/randsley)
+- **Email:** [nigel.randsley@protonmail.com](mailto:nigel.randsley@protonmail.com)
