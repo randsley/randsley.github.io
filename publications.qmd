@@ -4,12 +4,20 @@ title: "Publications"
 
 ## Preprints and papers
 
-- **MarxKapital: A Computational Framework for Marxian Value Theory with Real
-  Empirical Calibration.** 2026.
-  [doi:10.5281/zenodo.21705608](https://doi.org/10.5281/zenodo.21705608)
 - **MatrixPermanents.jl: fast, exact and structure-aware matrix permanents in Julia.**
   Preprint, 2026.
-  [PDF](https://github.com/randsley/MatrixPermanents.jl/blob/HEAD/paper/zenodo/preprint.pdf)
+  [doi:10.5281/zenodo.24973977](https://doi.org/10.5281/zenodo.24973977)
+- **Rent, Capture or Competition? Testing Techno-Feudalism with European Industry
+  Accounts.** Preprint, 2026.
+  [doi:10.5281/zenodo.24940581](https://doi.org/10.5281/zenodo.24940581)
+- **MarxKapital: A Computational Framework for Marxian Value Theory with Real
+  Empirical Calibration.** Preprint, 2026.
+  [doi:10.5281/zenodo.21705608](https://doi.org/10.5281/zenodo.21705608)
+- **The Melancholic Machine: Functional Emotion, the State of Exception, and the
+  Katechon in the Age of AI Alignment.** Preprint, 2026.
+  [doi:10.5281/zenodo.20723934](https://doi.org/10.5281/zenodo.20723934)
+- **Eleos, Misericordia, and the Moral Imagination.** 2026.
+  [doi:10.5281/zenodo.19867913](https://doi.org/10.5281/zenodo.19867913)
 
 ## Companion papers to PartitionPrimes
 
