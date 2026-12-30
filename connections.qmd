@@ -1,0 +1,192 @@
+---
+title: "How the projects fit together"
+---
+
+Many of these projects are built to be used together: one package computes what another
+interprets, or one repository prepares the data that another models and maps. This page
+shows which ones are linked, what the combination can do, and how to start.
+
+| Together | What you can do |
+|:--|:--|
+| [PortugalINE.jl, SpatialEconometrics.jl and SpatialAtlas.jl](#portuguese-data-from-source-to-model-to-map) | Go from official statistics to a spatial model and a web map |
+| [MatrixPermanents.jl, PermanentalNetworks.jl and ExchangeClearing.jl](#exchange-networks) | Find the best set of exchanges, and see who is left out only by a tie |
+| [MatrixPermanents.jl and QualitativeLoopAnalysis.jl](#ecological-and-other-signed-networks) | Predict how a system responds when only the signs of its interactions are known |
+| [SketchingOperators.jl and SketchedFactorizations.jl](#randomised-matrix-factorisations) | Factorise tall matrices quickly by working on a small random sketch |
+| [MarxKapital and SpatialEconometrics.jl](#marxian-models-and-spatial-panels) | Estimate a model's capital mobility from European data |
+
+The examples are in Julia. Packages in Julia's General registry install by name; the
+others install from GitHub, as each example shows.
+
+## Portuguese data: from source to model to map
+
+Three repositories form a pipeline, and data moves through it in one direction:
+
+1. [PortugalINE.jl](https://github.com/randsley/PortugalINE.jl) downloads indicators from
+   Statistics Portugal (INE), joins them to the official boundaries (CAOP), and builds the
+   matrix of which areas are neighbours.
+2. [SpatialEconometrics.jl](https://github.com/randsley/SpatialEconometrics.jl) tests for
+   spatial dependence and fits the models.
+3. [SpatialAtlas.jl](https://github.com/randsley/SpatialAtlas.jl) draws map layers that
+   PortugalINE.jl writes.
+
+They exchange files or plain matrices, so each also works alone. SpatialEconometrics.jl
+accepts data from any country.
+
+**Example.** Is purchasing power clustered across the 278 mainland municipalities, and is
+it lower where the population is older? First download the boundaries. The service returns
+at most 100 municipalities per request, so this takes three requests and joins them
+(about 200 MB; it needs `curl` and `jq`):
+
+```bash
+url='https://ogcapi.dgterritorio.gov.pt/collections/municipios/items?f=json&limit=100'
+for offset in 0 100 200; do curl -s "$url&offset=$offset"; done |
+  jq -cs '{type: "FeatureCollection", features: map(.features) | add}' > municipios.json
+```
+
+Then, in Julia:
+
+```julia
+using Pkg
+Pkg.add(url = "https://github.com/randsley/PortugalINE.jl")
+Pkg.add(url = "https://github.com/randsley/SpatialEconometrics.jl")
+
+using PortugalINE, SpatialEconometrics
+
+b = read_caop_geojson("municipios.json")
+length(b)                                             # 278: check that none is missing
+
+power  = indicator_data("0014580"; period = "2023")   # index, Portugal = 100
+ageing = indicator_data("0012909"; period = "2023")   # people 65+ per 100 aged 0-14
+
+ds = join_municipal(b, :power => power, :ageing => ageing)
+m  = model_matrix(ds, :power, :ageing)                # y, X and the weights matrix W
+
+moran_global(m.y, m.W)                                # Moran's I = 0.445
+fit_spatial_error(m.W, m.X, m.y; varnames = ["ageing"])
+
+mkpath("web")
+write_webmap("web", ds; crs = "EPSG:4326")            # a map layer
+```
+
+Moran's I of 0.445 means that similar municipalities are strongly clustered. The model gives
+−0.069 index points per point of the ageing ratio. This is an association
+between municipalities, not a causal effect.
+
+**See the results.** The atlas has maps of
+[parishes in 3D](https://randsley.github.io/SpatialAtlas.jl/maps/parish-panel/),
+[municipalities from 2015 to 2024](https://randsley.github.io/SpatialAtlas.jl/maps/municipalities/)
+and [Europe's regions on a globe](https://randsley.github.io/SpatialAtlas.jl/maps/europe-globe/).
+SpatialEconometrics.jl's [notebooks](https://github.com/randsley/SpatialEconometrics.jl/tree/HEAD/notebooks)
+work through the same Portuguese data in depth, starting with notebook 11.
+
+**In Python.** [pyptine](https://github.com/randsley/pyptine) reads the same INE service and
+adds charts and growth rates, but has no boundaries or weights. The two clients share one
+page of [verified INE API behaviour](https://randsley.github.io/PortugalINE.jl/dev/ine_api/),
+which is useful to anyone writing their own client.
+
+*Data credits: Statistics Portugal (INE), indicators 0014580 and 0012909, reference period
+2023, extracted 2026-12-30. Informação geográfica cedida pela Direção-Geral do Território
+(CAOP2025, CC-BY-4.0).*
+
+## Exchange networks
+
+In a kidney exchange, patients with an incompatible donor swap donors in cycles. Barter and
+credit rings work the same way. Two packages answer different questions about such a pool:
+
+- [ExchangeClearing.jl](https://github.com/randsley/ExchangeClearing.jl) finds an optimal set
+  of exchanges, with a limit on cycle length.
+- [PermanentalNetworks.jl](https://github.com/randsley/PermanentalNetworks.jl) weighs every
+  possible set of exchanges, and gives the probability that each participant is left out.
+  Its calculations are matrix permanents, computed by
+  [MatrixPermanents.jl](https://github.com/randsley/MatrixPermanents.jl).
+
+**Example.** Participant `b` can swap with `a` or with `c`, but not with both:
+
+```julia
+using Pkg
+Pkg.add("ExchangeClearing")
+Pkg.add(url = "https://github.com/randsley/PermanentalNetworks.jl")
+
+using PermanentalNetworks, ExchangeClearing
+
+pool = ExchangePool([0 1 0; 1 0 1; 0 1 0]; pair_ids = ["a", "b", "c"])
+
+maximum_clearings(pool; maxcycle = 3).clearings    # two answers: [1, 2] or [2, 3]
+unmatched_probability(pool; λ = 1000)              # about 0.5, 0.0, 0.5
+```
+
+A solver that returns one optimal answer would report `a` or `c` as simply unmatched. The
+probabilities show that the two are in the same position. The
+[exchange tutorial](https://randsley.github.io/PermanentalNetworks.jl/dev/tutorials/exchange/)
+continues with cycle limits and synthetic pools. These are research tools, not clinical
+allocation tools.
+
+## Ecological and other signed networks
+
+[QualitativeLoopAnalysis.jl](https://github.com/randsley/QualitativeLoopAnalysis.jl) asks what
+can be predicted about a food web, or any system with feedback, from the signs of its
+interactions alone. It also uses MatrixPermanents.jl: a determinant gives the net response,
+a permanent counts all the pathways behind it, and their ratio shows how far the pathways
+agree.
+
+**Example.** A resource, a herbivore that eats it, and an omnivore that eats both:
+
+```julia
+using Pkg
+Pkg.add(url = "https://github.com/randsley/QualitativeLoopAnalysis.jl")
+
+using QualitativeLoopAnalysis
+
+web = SignedDigraph([-1 -1 -1; 1 0 -1; 1 1 -1];
+                    nodes = ["Resource", "Herbivore", "Omnivore"])
+
+net_response(web)           # row: who responds; column: who is increased
+weighted_prediction(web)    # 1 = all pathways agree, 0 = they cancel
+```
+
+Here, increasing the herbivore lowers the resource, with all pathways in agreement. Its
+effect on the omnivore is ambiguous: one pathway raises it and another lowers it.
+
+## Randomised matrix factorisations
+
+[SketchingOperators.jl](https://github.com/randsley/SketchingOperators.jl) compresses a large
+matrix into a small random sketch.
+[SketchedFactorizations.jl](https://github.com/randsley/SketchedFactorizations.jl) uses that
+sketch to factorise the original matrix accurately. You can choose the sketch, or keep the
+default:
+
+```julia
+using Pkg
+Pkg.add("SketchingOperators")
+Pkg.add(url = "https://github.com/randsley/SketchedFactorizations.jl")
+
+using LinearAlgebra, SketchingOperators, SketchedFactorizations
+
+A = randn(20_000, 200)
+F = cqrrpt(A; sketch = GaussianSketch)          # pivoted QR: A[:, F.p] ≈ F.Q * F.R
+norm(A[:, F.p] - F.Q * F.R) / norm(A)           # about 1e-15
+```
+
+SketchedFactorizations.jl is at an early stage. The pivoted QR for tall matrices works
+today; the randomised SVD and interpolative decompositions are planned.
+
+## Marxian models and spatial panels
+
+[MarxKapital](https://github.com/randsley/MarxKapital) models how capital moves towards more
+profitable sectors, at a speed that is normally an assumption. Its
+[notebook 8](https://github.com/randsley/MarxKapital/blob/HEAD/notebooks/jupyter/08_capital_mobility.ipynb)
+estimates that speed from capital flows in the 27 EU countries, 1996–2024, using
+SpatialEconometrics.jl for the spatial panel models, and puts the estimates back into the
+model. To run it, clone the repository and install the notebook dependencies:
+
+```bash
+git clone https://github.com/randsley/MarxKapital
+cd MarxKapital
+julia install_deps.jl --notebooks
+```
+
+## Projects that stand alone
+
+The other projects on the [software page](software.qmd) do not depend on these. One is a
+useful companion: [dataeuropa](https://randsley.github.io/dataeuropa/) searches the European
+open data portal from Python, Julia or R, and can help you find data for the spatial models.

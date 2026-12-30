@@ -31,5 +31,6 @@ open data.
 :   High-resolution flood simulation for the Portuguese coast.
 :::
 
-See [all software](software.qmd), [publications](publications.qmd) or
+See [all software](software.qmd), [how the projects fit together](connections.qmd),
+[publications](publications.qmd) or
 [more about me](about.qmd).

@@ -13,6 +13,8 @@ website:
       - href: index.qmd
         text: Home
       - software.qmd
+      - href: connections.qmd
+        text: How they fit together
       - publications.qmd
       - about.qmd
     right:

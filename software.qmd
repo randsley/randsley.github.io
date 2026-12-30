@@ -2,7 +2,8 @@
 title: "Software"
 ---
 
-The source code is on [GitHub](https://github.com/randsley).
+The source code is on [GitHub](https://github.com/randsley). Several of these projects work
+together: see [how they fit together](connections.qmd), with examples.
 
 ## Matrices and numerical computing
 
