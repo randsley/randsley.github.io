@@ -39,7 +39,8 @@ The source code is on [GitHub](https://github.com/randsley).
 
 [ExchangeClearing.jl](https://github.com/randsley/ExchangeClearing.jl)
 :   Optimal clearing of exchange pools, such as kidney exchange and barter, under a cycle cap.
-    [Docs](https://randsley.github.io/ExchangeClearing.jl/dev/)
+    [Docs](https://randsley.github.io/ExchangeClearing.jl/dev/) ·
+    [DOI](https://doi.org/10.5281/zenodo.25797446)
 
 [QualitativeLoopAnalysis.jl](https://github.com/randsley/QualitativeLoopAnalysis.jl)
 :   Levins' loop analysis of signed interaction networks, in exact arithmetic.
@@ -51,7 +52,7 @@ The source code is on [GitHub](https://github.com/randsley).
 ::: {.rows}
 [SpatialEconometrics.jl](https://github.com/randsley/SpatialEconometrics.jl)
 :   Spatial regression, panels, GWR/MGWR, causal inference, networks and gravity.
-    [Docs](https://randsley.github.io/SpatialEconometrics.jl/dev/)
+    [Docs](https://randsley.github.io/SpatialEconometrics.jl/stable/)
 
 [SpatialAtlas.jl](https://github.com/randsley/SpatialAtlas.jl)
 :   Interactive web maps of Portuguese and European regional data.
@@ -93,7 +94,8 @@ The source code is on [GitHub](https://github.com/randsley).
 
 ::: {.rows}
 [LibOQS.jl](https://github.com/randsley/LibOQS.jl)
-:   Julia bindings to liboqs for post-quantum cryptography. Pre-release.
+:   Julia bindings to liboqs for post-quantum cryptography, for research and prototyping.
+    [Docs](https://randsley.github.io/LibOQS.jl/stable/)
 
 [Velloris](https://github.com/randsley/Velloris)
 :   A local-first, full-duplex voice agent framework.

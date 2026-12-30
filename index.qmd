@@ -21,7 +21,7 @@ open data.
 [MatrixPermanents.jl](https://randsley.github.io/MatrixPermanents.jl/stable/)
 :   Fast exact and floating-point matrix permanents in Julia.
 
-[SpatialEconometrics.jl](https://randsley.github.io/SpatialEconometrics.jl/dev/)
+[SpatialEconometrics.jl](https://randsley.github.io/SpatialEconometrics.jl/stable/)
 :   Spatial econometrics in Julia, from SAR models to spatial panels and gravity.
 
 [dataeuropa](https://randsley.github.io/dataeuropa/)
