@@ -94,9 +94,9 @@ together: see [how they fit together](connections.qmd), with examples.
 ## Other
 
 ::: {.rows}
-[LibOQS.jl](https://github.com/randsley/LibOQS.jl)
+[PostQuantumCrypto.jl](https://github.com/randsley/PostQuantumCrypto.jl)
 :   Julia bindings to liboqs for post-quantum cryptography, for research and prototyping.
-    [Docs](https://randsley.github.io/LibOQS.jl/stable/)
+    Pre-release. [Docs](https://randsley.github.io/PostQuantumCrypto.jl/stable/)
 
 [Velloris](https://github.com/randsley/Velloris)
 :   A local-first, full-duplex voice agent framework.
