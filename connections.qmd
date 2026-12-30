@@ -33,17 +33,8 @@ They exchange files or plain matrices, so each also works alone. SpatialEconomet
 accepts data from any country.
 
 **Example.** Is purchasing power clustered across the 278 mainland municipalities, and is
-it lower where the population is older? First download the boundaries. The service returns
-at most 100 municipalities per request, so this takes three requests and joins them
-(about 200 MB; it needs `curl` and `jq`):
-
-```bash
-url='https://ogcapi.dgterritorio.gov.pt/collections/municipios/items?f=json&limit=100'
-for offset in 0 100 200; do curl -s "$url&offset=$offset"; done |
-  jq -cs '{type: "FeatureCollection", features: map(.features) | add}' > municipios.json
-```
-
-Then, in Julia:
+it lower where the population is older? The example downloads the boundaries itself, about
+200 MB:
 
 ```julia
 using Pkg
@@ -52,8 +43,8 @@ Pkg.add(url = "https://github.com/randsley/SpatialEconometrics.jl")
 
 using PortugalINE, SpatialEconometrics
 
+download_caop("municipios.json")                      # all 278, or an error
 b = read_caop_geojson("municipios.json")
-length(b)                                             # 278: check that none is missing
 
 power  = indicator_data("0014580"; period = "2023")   # index, Portugal = 100
 ageing = indicator_data("0012909"; period = "2023")   # people 65+ per 100 aged 0-14
